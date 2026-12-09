@@ -1,7 +1,7 @@
 ---
 title: Pure split and copy modules (parse, math, share text)
 spec: split
-status: in-progress
+status: done
 blocked_by: none
 acs: AC-1, AC-2, AC-3, AC-4, AC-6
 ---
@@ -21,3 +21,4 @@ The pure core every screen uses, per the spec's Implementation Decisions: the sp
 ## Comments
 
 - 2026-12-08 (implementer, `feature/split-01`): `src/split.ts` (`parseBill`, `parseTipPercent`, `parsePeople` → number or `"empty"`/`"format"`/`"range"`; `split(bill, tipPercent, people)` → `{tip, total, groups}`; tip percent in hundredths of a percent) and `src/copy.ts` (`copy` strings incl. `copy.errors[field][format|range]`, `formatBRL`, `sharesText(groups)` → lines, `announcement(split)` → AC-8 sentence). Tests: `src/split.test.ts` (AC-1..AC-4), `src/copy.test.ts` (AC-6, AC-8 sentence). npm test 70/70, check/build/e2e (3/3)/sdlc tests (9/9)/lint green. Note: the AC-8 sentence needs tip and total, so it is `announcement(split)` built on `sharesText(groups)`, not `sharesText` alone. Gorjeta default `10` is left to ticket 03 (e2e).
+- 2026-12-08 (main session): merged in aa8d45d + lint fix bbdad20 (U+00A0 escape in test regex). Checks rerun green. Intermittent vitest failure 'Cannot read properties of undefined (reading "config")' seen by the merger and reproduced 3 times right after `npm run check`, then 11 consecutive passes; cause unknown, no leftover files. Watch in CI; /diagnosing-bugs if it returns.

@@ -1,7 +1,7 @@
 ---
 title: Racha screen (fields, live result, errors, announcement, bar-tab style)
 spec: split
-status: ready-for-agent
+status: in-progress
 blocked_by: 01, 02
 acs: AC-4, AC-5, AC-6, AC-7, AC-8, AC-9, AC-10, AC-11
 ---
