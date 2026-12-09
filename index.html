@@ -4,10 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Racha Conta</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <main>
       <h1>Racha Conta</h1>
+      <div class="field">
+        <label for="bill"></label>
+        <input id="bill" type="text" inputmode="decimal" autocomplete="off" />
+        <p id="bill-error" class="error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="tipPercent"></label>
+        <input
+          id="tipPercent"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          value="10"
+        />
+        <p id="tipPercent-error" class="error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="people"></label>
+        <input id="people" type="text" inputmode="numeric" autocomplete="off" />
+        <p id="people-error" class="error" aria-live="polite"></p>
+      </div>
+      <hr class="tear" />
+      <div id="result" class="result"></div>
+      <p
+        id="announcement"
+        class="visually-hidden"
+        aria-live="polite"
+        aria-atomic="true"
+      ></p>
     </main>
   </body>
 </html>
