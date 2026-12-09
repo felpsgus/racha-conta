@@ -1,6 +1,6 @@
 ---
 title: Histórico de rachas
-status: approved
+status: in-progress
 created: 2026-12-09
 updated: 2026-12-09
 ---
@@ -80,3 +80,4 @@ An **entrada** (history entry) stores only: `id` (random UUID, the identity), `s
 - 2026-12-09: created. Includes the skeleton postmortem action (no-storage behaviour, `save(undefined)`/non-serialisable values, shape validation on load).
 - 2026-12-09: /review-spec (product, architect, design). Human decided: date with 2-digit year; saving again after reopen allowed; delete and clear announced in the status; every write re-reads storage first (two tabs). Applied: `id` as identity, write-failure rule for delete and clear, save button and status outside `#result`, `toFieldText` next to the parsers, shared range constants, load cap at 50, invalid JSON, array order as truth, time zone fixed in tests, accessible delete name with total.
 - 2026-12-09: approved by the human after /review-spec.
+- 2026-12-09: in-progress (/implement-spec started).

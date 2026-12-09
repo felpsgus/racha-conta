@@ -1,7 +1,7 @@
 ---
 title: Storage refuses non-JSON values; split exports ranges and toFieldText
 spec: history
-status: ready-for-agent
+status: in-progress
 blocked_by: none
 acs: AC-7, AC-10
 ---
