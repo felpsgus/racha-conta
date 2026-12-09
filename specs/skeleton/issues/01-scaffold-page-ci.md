@@ -1,7 +1,7 @@
 ---
 title: Scaffold the app, page, e2e with axe, and CI product checks
 spec: skeleton
-status: ready-for-agent
+status: in-progress
 blocked_by: none
 acs: AC-1, AC-4, AC-5
 ---
