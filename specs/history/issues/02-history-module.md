@@ -1,7 +1,7 @@
 ---
 title: Pure history module (validate, add, remove, item text)
 spec: history
-status: in-progress
+status: done
 blocked_by: 01
 acs: AC-2, AC-3, AC-5, AC-8
 ---
@@ -20,3 +20,4 @@ The pure history module from the spec's Implementation Decisions: the `Entry` ty
 ## Comments
 
 - 2026-12-09 implementer (feature/history-02): `src/history.ts` exports `Entry`, `validEntries`, `add`, `remove`, `itemText(entry, timeZone?)`, `deleteName(entry, timeZone?)`; `src/copy.ts` adds `historyCopy` (every Copy-table string), `formatDate(iso, timeZone?)`, `historyItemText`, `deleteName`. Tests: `src/history.test.ts` (history/AC-2, AC-3, AC-5, AC-8). Results: `npm run check` ok; `npm test` 124/124; `npm run e2e` 14/14; sdlc tests 9/9; `sdlc.mjs lint` ok. No vitest "config" error seen (one single-file run mid-TDD reported "no tests" with output truncated; it passed on immediate rerun and every run since). Spec gaps (chosen, tested): an empty-string `id` is invalid; on duplicate `id` the first in stored order is kept; extra stored fields are dropped from the returned entries (so they vanish at the next write); `savedAt` validity is `Date.parse` not NaN (accepts any string the engine parses, not only strict ISO 8601).
+- 2026-12-09 (main session): fast-forwarded to 3cb3f74; checks rerun green (124 unit, 14 e2e). Gap choices accepted (empty id invalid, first duplicate id kept, extra fields dropped, savedAt valid when Date.parse succeeds).
