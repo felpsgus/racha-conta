@@ -1,6 +1,6 @@
 ---
 title: Histórico de rachas
-status: in-progress
+status: done
 created: 2026-12-09
 updated: 2026-12-09
 ---
@@ -82,3 +82,4 @@ An **entrada** (history entry) stores only: `id` (random UUID, the identity), `s
 - 2026-12-09: approved by the human after /review-spec.
 - 2026-12-09: in-progress (/implement-spec started).
 - 2026-12-09: implementation clarification (ticket 03): the status is `<p id="status" aria-live="polite">` instead of `role="status"`, because split/AC-8 asserts no `role="status"` on the page. Same announcement behaviour; split tests unchanged.
+- 2026-12-09: done. Four tickets merged; /code-review (standards + spec) findings fixed in 83d122d; /ui-evidence recorded in design.md (e787b59); /security-review no findings; /ponytail-review one 8-line note, not acted on. Tests: npm test 124, npm run e2e 33, all green.
