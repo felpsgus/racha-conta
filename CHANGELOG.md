@@ -4,6 +4,10 @@ User-visible changes, newest first. Format: [Keep a Changelog](https://keepachan
 
 ## Unreleased
 
+## [0.1.0] - 2026-12-09
+
+First release, published at https://felpsgus.github.io/racha-conta/ (GitHub Pages, manual deploy).
+
 ### Added
 
 - Histórico de rachas: salvar o racha, ver os últimos 50 neste aparelho, apagar um, limpar tudo e reabrir um no cálculo ([spec](specs/history/spec.md)).
