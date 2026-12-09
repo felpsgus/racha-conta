@@ -54,7 +54,7 @@ The seams under test (prefer existing ones, the highest possible, ideally one), 
 ## Out of Scope
 
 - <explicit>
-- Do not touch: <modules, files or contracts this feature must not change, or "nothing specific">
+- Do not touch: <modules, files or contracts the implementation must not change, or "nothing specific"; setup work committed before approval is not covered>
 
 ## Open Questions
 
