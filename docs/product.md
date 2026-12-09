@@ -25,7 +25,7 @@ backlog current as /triage and /to-spec move items. Short on purpose: details li
 
 | # | Item | Why now | Source | Spec |
 |---|---|---|---|---|
-| 1 | Calcular racha: conta + gorjeta % (padrão 10%) + pessoas; centavos distribuídos para a soma fechar | núcleo do produto | conversation | none yet |
+| 1 | Calcular racha: conta + gorjeta % (padrão 10%) + pessoas; centavos distribuídos para a soma fechar | núcleo do produto | conversation | specs/split/spec.md |
 | 2 | Histórico local (localStorage) dos rachas calculados | pedido explícito | conversation | none yet |
 
 ## Changelog

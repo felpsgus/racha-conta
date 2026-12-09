@@ -1,74 +1,81 @@
 # Design system
 
 <!--
-The single visual reference for this project. Create it once, before the first UI feature, by calling the
-`frontend-design` skill with the product brief (subject, audience, the interface's primary job). Keep the
-plan it produces here, after reviewing it against the brief. The `design` reviewer checks specs against this
-file and the `implementer` follows it. Change it deliberately: a Changelog line, and an ADR if the change is
-hard to reverse (a new UI library, a rebrand).
+The single visual reference for this project. Keep it reviewed against the brief. The `design` reviewer checks
+specs against this file and the `implementer` follows it. Change it deliberately: a Changelog line, and an ADR if
+the change is hard to reverse (a new UI library, a rebrand).
 -->
 
-status: not created yet
+status: created
 
 ## Brief
 
-- Subject: <what the product is>
-- Audience: <who uses it, in what situation>
-- Primary job of the interface: <the one thing it must make easy>
+- Subject: Racha Conta, splits a restaurant bill with tip among a group.
+- Audience: one person in a group at a bar or restaurant, on a phone, often one-handed, in mixed lighting.
+- Primary job of the interface: type bill, tip and people, and read how much each person pays at a glance.
 
 ## Principles
 
-<!-- Three to five, specific to this product. "Clean and modern" is not a principle. -->
-
-1. <principle>
+1. **A bar tab, not a dashboard.** The page looks like a printed tab (comanda): cream paper, dark ink, money in a monospaced face, a dashed tear line between what you type and what you pay.
+2. **The answer is the biggest thing on screen.** What each person pays is larger than every input and label.
+3. **No surprises with money.** Every amount shows `R$` with two decimals in pt-BR format; the parts always add up to the total, and the screen shows the total so anyone can check.
+4. **Thumb first.** One column, large touch targets (at least 44 × 44 px), numeric keyboards on phones.
 
 ## Color
 
-| Token | Hex | Use |
-|---|---|---|
-| `color-bg` | | page background |
-| `color-text` | | body text |
-| `color-primary` | | primary actions |
-| `color-danger` | | errors, destructive actions |
+| Token | Hex | Use | Contrast on `color-bg` |
+|---|---|---|---|
+| `color-bg` | `#FAF6EE` | page background (paper) | — |
+| `color-text` | `#1C1B18` | body text, amounts | 15.98:1 |
+| `color-muted` | `#5C574D` | labels, hints, secondary amounts | 6.66:1 |
+| `color-primary` | `#1F5E3B` | per-person amounts, primary actions, focus ring | 7.16:1 (white on it 7.71:1) |
+| `color-danger` | `#A4262C` | field errors | 6.74:1 |
+| `color-border` | `#8A8273` | input borders, tear line | 3.53:1 |
 
-Contrast: text and interactive elements meet WCAG 2.2 AA (4.5:1 for text, 3:1 for large text and UI parts).
+Contrast: text and interactive elements meet WCAG 2.2 AA (4.5:1 for text, 3:1 for large text and UI parts). Errors never rely on color alone: they carry text.
 
 ## Typography
 
+System fonts only (no download).
+
 | Role | Family | Size / line height | Weight |
 |---|---|---|---|
-| Body | | | |
-| Heading | | | |
+| Body, labels | `system-ui, sans-serif` | 1rem / 1.5 | 400 |
+| Heading | `system-ui, sans-serif` | 1.5rem / 1.2 | 700 |
+| Inputs | `ui-monospace, Menlo, Consolas, monospace` | 1.25rem / 1.4 | 400 |
+| Amounts (summary) | `ui-monospace, Menlo, Consolas, monospace`, `font-variant-numeric: tabular-nums` | 1rem / 1.5 | 400 |
+| Amount each person pays | same as amounts | 1.75rem / 1.2 | 700, `color-primary` |
 
 ## Spacing and layout
 
-- Spacing scale: <e.g. 4, 8, 12, 16, 24, 32, 48>
-- Breakpoints: <values>, mobile first.
-- Alignment and grid: <rule>
+- Spacing scale (px): 4, 8, 12, 16, 24, 32.
+- One column, max width 28rem, centered, 16 px side padding. Mobile first; no breakpoints needed until a screen needs two columns.
+- Labels above their field; amounts right-aligned with tabular numbers so the decimals line up.
+- A dashed 1 px `color-border` line (the tear line) separates inputs from the result.
 
 ## Components
 
-<!-- Inventory of what exists. A spec reuses these before proposing new ones. Add a row when a new component lands. -->
-
-No component library (ADR 0001): native HTML elements (`<form>`, `<input type="number">`, `<output>`, `<ol>`) styled with plain CSS.
+No component library (ADR 0001): native HTML elements styled with plain CSS.
 
 | Component | Where it lives | Variants and states | Notes |
 |---|---|---|---|
-| | | | |
+| Field | `<label>` + `<input>` + hint/error `<p>` | default, focus, invalid | `aria-invalid` and `aria-describedby` on error; money uses `inputmode="decimal"` |
+| Result | `<output>` with a summary list | empty (hint), filled | `aria-live="polite"` |
 
 ## Voice and copy
 
-- Tone: <e.g. direct, plain words, no jargon>
-- Errors say what happened and what to do next, never only "something went wrong".
-- Single source for interface copy: <i18n files / constants path>.
+- Tone: direct, informal pt-BR, short ("Cada um paga", "1 pessoa paga").
+- Errors say what is wrong and the accepted range, e.g. "Informe um valor entre R$ 0,01 e R$ 99.999,99."
+- Money is always formatted with `Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })`.
+- Single source for interface copy: one copy module in `src/`.
 
 ## Interaction and accessibility floor
 
-- Every action is reachable by keyboard, with visible focus.
-- Focus moves predictably after dialogs, errors and navigation.
-- Motion respects `prefers-reduced-motion`.
-- Works down to <smallest supported width>.
+- Every action is reachable by keyboard, with a visible 2 px `color-primary` focus outline.
+- Focus never moves on its own while typing; results announce politely.
+- Motion respects `prefers-reduced-motion` (there is no motion today).
+- Works down to 320 px wide.
 
 ## Changelog
 
-- <YYYY-MM-DD>: created.
+- 2026-12-08: created (bar-tab look chosen by the human; written without `frontend-design`, not available in the session).

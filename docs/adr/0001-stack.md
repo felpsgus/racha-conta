@@ -29,3 +29,4 @@ A static web app built with Vite and plain TypeScript (no UI framework), history
 - No backend means no server defaults (health routes, JSON logs, trace ids, Testcontainers) apply; revisit if sync or login is ever added.
 - History lives on one device and is lost if the user clears site data. Accepted by the product.
 - Without a framework, the DOM code stays small by keeping logic in pure functions (split, history) tested with Vitest, and the screen thin.
+- 2026-12-08: TypeScript pinned to `~6.0` because typescript-eslint 8 supports `<6.1.0`; move to 7 when typescript-eslint does (skeleton postmortem).
