@@ -58,5 +58,6 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/doma
 - Single test file: `npx vitest run <file>`
 - Type check / lint: `npm run check` (tsc, ESLint, Prettier check)
 - Run the app: `npm run dev` (used by `/ui-evidence` and `/prototype`)
+- Deploy (human only): Actions › deploy › Run workflow on `main` publishes to GitHub Pages; rollback = run it with `ref` set to an earlier commit (`.github/workflows/deploy.yml`)
 - Design system: `docs/design/system.md`
 - Template checks (also in CI): `node --test .claude/hooks/sdlc.test.mjs` and `node .claude/hooks/sdlc.mjs lint`. Add the product checks to `.github/workflows/ci.yml` too.

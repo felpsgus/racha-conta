@@ -1,0 +1,41 @@
+name: deploy
+
+# Manual only (docs/adr/0001-stack.md): the human runs it from the Actions tab.
+# Rollback: run it again with `ref` set to an earlier tag, branch or commit SHA.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit, tag or branch to publish
+        default: main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
