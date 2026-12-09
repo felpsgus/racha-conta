@@ -17,7 +17,10 @@ export function save(
   storage?: KeyValueStore,
 ): boolean {
   try {
-    (storage ?? localStorage).setItem(key, JSON.stringify(value));
+    // JSON.stringify gives undefined (not a string) for undefined and functions.
+    const json: unknown = JSON.stringify(value);
+    if (typeof json !== "string") return false;
+    (storage ?? localStorage).setItem(key, json);
     return true;
   } catch {
     return false;

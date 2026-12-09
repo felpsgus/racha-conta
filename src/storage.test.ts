@@ -75,3 +75,28 @@ describe("save", () => {
     expect(save(APP_KEY, 1)).toBe(false);
   });
 });
+
+describe("history/AC-7: storage refuses what it cannot store", () => {
+  it("history/AC-7: with no localStorage, load returns the fallback and save returns false", () => {
+    vi.stubGlobal("localStorage", undefined);
+    expect(load(APP_KEY, [])).toEqual([]);
+    expect(save(APP_KEY, [])).toBe(false);
+  });
+
+  const circular: Record<string, unknown> = {};
+  circular.self = circular;
+
+  it.each([
+    ["undefined", undefined],
+    ["a function", () => 1],
+    ["a BigInt", 10n],
+    ["a circular object", circular],
+  ])(
+    "history/AC-7: save of %s returns false and writes nothing",
+    (_, value) => {
+      const storage = memoryStorage();
+      expect(save(APP_KEY, value, storage)).toBe(false);
+      expect(storage.data.size).toBe(0);
+    },
+  );
+});

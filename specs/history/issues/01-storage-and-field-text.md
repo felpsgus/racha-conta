@@ -17,3 +17,5 @@ Per the spec's Implementation Decisions: the storage module's `save` returns `fa
 - [ ] Existing `skeleton/*` and `split/*` tests still pass unchanged.
 
 ## Comments
+
+- 2026-12-09 implementer (feature/history-01): `save` returns false and writes nothing when `JSON.stringify` throws or gives no string; split exports `BILL_MIN/MAX`, `TIP_MIN/MAX`, `PEOPLE_MIN/MAX` (parsers now use them, same values) and `toFieldText({ bill, tipPercent, people })`. Tests: `src/storage.test.ts` (history/AC-7), `src/split.test.ts` (history/AC-10, boundaries included). Results: `npm run check` ok; `npm test` 82/82; `npm run e2e` 14/14; sdlc tests 9/9; `sdlc.mjs lint` ok. No vitest "config" error seen. Spec gap: conta text at the top of the range has no thousands separator (`99999,99`) because the parser rejects `99.999,99`; chosen for the round-trip rule.
