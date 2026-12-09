@@ -54,7 +54,7 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/doma
 
 - Product vision and backlog: `docs/product.md`
 - Stack: static web app, Vite + TypeScript (no framework), `localStorage`, GitHub Pages (`docs/adr/0001-stack.md`)
-- Test: `npm test` (Vitest); end-to-end + axe: `npm run e2e` (Playwright, needs `npm run build`)
+- Test: `npm test` (Vitest); end-to-end + axe: `npm run e2e` (builds, then Playwright)
 - Single test file: `npx vitest run <file>`
 - Type check / lint: `npm run check` (tsc, ESLint, Prettier check)
 - Run the app: `npm run dev` (used by `/ui-evidence` and `/prototype`)

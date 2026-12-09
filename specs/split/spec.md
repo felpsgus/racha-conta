@@ -1,6 +1,6 @@
 ---
 title: Calcular o racha
-status: done
+status: released
 created: 2026-12-08
 updated: 2026-12-08
 ---
@@ -84,3 +84,4 @@ Amounts are integer cents. Worked examples are the expected values; tests use th
 - 2026-12-08: Implementation Decision refined (ticket 02): `@types/node` is kept out of `src/` by a separate `tsconfig.node.json` for `e2e/` and configs, since Vite's types pull Node types into a shared program; goal unchanged, no AC change.
 - 2026-12-08: AC-7 changed after code review (stale error text): any `input` hides the field's error, `blur` shows the current one. Human decided and approved the change in conversation; status stayed in-progress.
 - 2026-12-08: done. Tickets 01-03 and code-review fixes merged (b423b5f); security review no findings; ponytail review removed a redundant node types reference. Checks green locally on Windows (71 unit, 14 e2e).
+- 2026-12-09: released (PR #2 merged by the human, a91a084).

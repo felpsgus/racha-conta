@@ -1,5 +1,59 @@
 import { describe, expect, it } from "vitest";
-import { parseBill, parsePeople, parseTipPercent, split } from "./split";
+import {
+  BILL_MAX,
+  BILL_MIN,
+  PEOPLE_MAX,
+  PEOPLE_MIN,
+  TIP_MAX,
+  TIP_MIN,
+  parseBill,
+  parsePeople,
+  parseTipPercent,
+  split,
+  toFieldText,
+} from "./split";
+
+describe("toFieldText", () => {
+  it("history/AC-10: gives the field text a person would type (spec examples)", () => {
+    expect(toFieldText({ bill: 10000, tipPercent: 1000, people: 3 })).toEqual({
+      bill: "100,00",
+      tipPercent: "10",
+      people: "3",
+    });
+    expect(toFieldText({ bill: 5, tipPercent: 1250, people: 3 })).toEqual({
+      bill: "0,05",
+      tipPercent: "12,5",
+      people: "3",
+    });
+  });
+
+  it.each([
+    [{ bill: 1, tipPercent: 0, people: 1 }, "0,01", "0", "1"],
+    [
+      { bill: 9999999, tipPercent: 10000, people: 100 },
+      "99999,99",
+      "100",
+      "100",
+    ],
+    [{ bill: 123456, tipPercent: 1205, people: 7 }, "1234,56", "12,05", "7"],
+    [{ bill: 10000, tipPercent: 1250, people: 3 }, "100,00", "12,5", "3"],
+  ])(
+    "history/AC-10: %j gives %j, %j, %j and parses back to the same values",
+    (entry, bill, tipPercent, people) => {
+      const text = toFieldText(entry);
+      expect(text).toEqual({ bill, tipPercent, people });
+      expect(parseBill(text.bill)).toBe(entry.bill);
+      expect(parseTipPercent(text.tipPercent)).toBe(entry.tipPercent);
+      expect(parsePeople(text.people)).toBe(entry.people);
+    },
+  );
+
+  it("history/AC-5: the exported ranges are the AC-5 split ranges", () => {
+    expect([BILL_MIN, BILL_MAX]).toEqual([1, 9999999]);
+    expect([TIP_MIN, TIP_MAX]).toEqual([0, 10000]);
+    expect([PEOPLE_MIN, PEOPLE_MAX]).toEqual([1, 100]);
+  });
+});
 
 describe("parseTipPercent", () => {
   it.each([

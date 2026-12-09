@@ -21,7 +21,7 @@ The solution, from the user's perspective.
 
 ## Acceptance Criteria
 
-<!-- Observable and verifiable. Each one gets a test that cites "<slug>/AC-N" in its name or a comment (e.g. `// login/AC-2`); `sdlc.mjs lint` fails a done spec otherwise. Cover errors and limits, not only the happy path. An NFR that must be proven gets its own AC. -->
+<!-- Observable and verifiable. Each one gets a test that cites "<slug>/AC-N" in its name or a comment (e.g. `// login/AC-2`); `sdlc.mjs lint` fails a done spec otherwise. Cover errors and limits, not only the happy path. An NFR that must be proven gets its own AC. When two ACs act on the same action (e.g. "re-read storage before a write" and "focus after delete"), give one example that exercises both. -->
 
 - **AC-1.** <observable behaviour>
 - **AC-2.** <error or limit case>
@@ -54,7 +54,7 @@ The seams under test (prefer existing ones, the highest possible, ideally one), 
 ## Out of Scope
 
 - <explicit>
-- Do not touch: <modules, files or contracts this feature must not change, or "nothing specific">
+- Do not touch: <modules, files or contracts the implementation must not change, or "nothing specific"; setup work committed before approval is not covered>
 
 ## Open Questions
 

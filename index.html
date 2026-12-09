@@ -39,6 +39,19 @@
         aria-live="polite"
         aria-atomic="true"
       ></p>
+      <button id="save" type="button" class="button" hidden></button>
+      <p id="status" class="status" aria-live="polite"></p>
+      <section class="history" aria-labelledby="history-heading">
+        <h2 id="history-heading" tabindex="-1"></h2>
+        <p id="history-empty" class="history-empty"></p>
+        <ul id="history-list" class="history-list"></ul>
+        <button
+          id="clear"
+          type="button"
+          class="button secondary"
+          hidden
+        ></button>
+      </section>
     </main>
   </body>
 </html>

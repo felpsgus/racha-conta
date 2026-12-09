@@ -99,7 +99,7 @@ const SKIP_DIRS = new Set(['.git', 'node_modules', 'specs', '.scratch', '.claude
   'coverage', 'target', 'vendor', '.angular', '.next', '.venv', 'graphify-out']);
 const BINARY = /\.(png|jpe?g|gif|webp|ico|svg|pdf|zip|gz|woff2?|ttf|eot|mp4|mp3|exe|dll|so|lock)$/i;
 
-// All project text outside specs/ and build output, where tests citing ACs live.
+// All project text outside specs/, build output and markdown, where tests citing ACs live.
 // ponytail: reads the whole tree on every board/lint; index by file mtime if it gets slow on big repos.
 export function sourceText(root) {
   const chunks = [];
@@ -107,7 +107,8 @@ export function sourceText(root) {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       const p = join(dir, e.name);
       if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(p); continue; }
-      if (BINARY.test(e.name) || statSync(p).size > 512 * 1024) continue;
+      // Markdown is never a test: an ADR or README example must not satisfy an AC citation.
+      if (BINARY.test(e.name) || e.name.endsWith('.md') || statSync(p).size > 512 * 1024) continue;
       chunks.push(readFileSync(p, 'utf8'));
     }
   };
