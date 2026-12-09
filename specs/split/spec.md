@@ -81,3 +81,4 @@ Amounts are integer cents. Worked examples are the expected values; tests use th
 - 2026-12-08: /review-spec (product, architect, design). Human decided: empty gorjeta is incomplete (hint names all three fields); errors on blur; separate format message; screen reader announcement after 500 ms. Applied: parse grammar and edge cases, integer parsing rule, groups + `sharesText` seam, Enter (AC-9), 320 px and touch target (AC-10), error live region, copy single source, postmortem dependency details.
 - 2026-12-08: approved by the human after /review-spec.
 - 2026-12-08: in-progress (tickets 01-03 written; /implement-spec next).
+- 2026-12-08: Implementation Decision refined (ticket 02): `@types/node` is kept out of `src/` by a separate `tsconfig.node.json` for `e2e/` and configs, since Vite's types pull Node types into a shared program; goal unchanged, no AC change.
