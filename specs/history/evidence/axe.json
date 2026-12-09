@@ -1,0 +1,38 @@
+{
+  "empty-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "ready-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "saved-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "failed-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "items-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "deleted-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "reopened-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "focus-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "50-320": {
+    "violations": [],
+    "horizontalScroll": false
+  }
+}

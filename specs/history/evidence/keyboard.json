@@ -1,0 +1,71 @@
+{
+  "tabOrder": [
+    {
+      "target": "save",
+      "name": "Salvar no histórico",
+      "outline": "2px solid rgb(31, 94, 59)"
+    },
+    {
+      "target": "history-item",
+      "name": "08/12/26, 21:40 · R$ 110,00 · 3 pessoas · 2 × R$ 36,67, 1 × ",
+      "outline": "2px solid rgb(31, 94, 59)"
+    },
+    {
+      "target": "button secondary delete",
+      "name": "Apagar racha de 08/12/26, 21:40, R$ 110,00",
+      "outline": "2px solid rgb(31, 94, 59)"
+    },
+    {
+      "target": "history-item",
+      "name": "08/12/26, 15:05 · R$ 55,00 · 2 pessoas · 2 × R$ 27,50 Abrir ",
+      "outline": "2px solid rgb(31, 94, 59)"
+    },
+    {
+      "target": "button secondary delete",
+      "name": "Apagar racha de 08/12/26, 15:05, R$ 55,00",
+      "outline": "2px solid rgb(31, 94, 59)"
+    },
+    {
+      "target": "history-item",
+      "name": "07/12/26, 09:30 · R$ 22,00 · 1 pessoa · 1 × R$ 22,00 Abrir n",
+      "outline": "2px solid rgb(31, 94, 59)"
+    },
+    {
+      "target": "button secondary delete",
+      "name": "Apagar racha de 07/12/26, 09:30, R$ 22,00",
+      "outline": "2px solid rgb(31, 94, 59)"
+    },
+    {
+      "target": "clear",
+      "name": "Limpar histórico",
+      "outline": "2px solid rgb(31, 94, 59)"
+    }
+  ],
+  "afterSave": {
+    "target": "save",
+    "name": "Salvar no histórico",
+    "outline": "2px solid rgb(31, 94, 59)"
+  },
+  "afterDelete": {
+    "target": "button secondary delete",
+    "name": "Apagar racha de 08/12/26, 15:05, R$ 55,00",
+    "outline": "2px solid rgb(31, 94, 59)"
+  },
+  "afterReopen": {
+    "target": "bill",
+    "name": "",
+    "outline": "2px solid rgb(31, 94, 59)"
+  },
+  "afterClearCancel": {
+    "target": "clear",
+    "name": "Limpar histórico",
+    "outline": "2px solid rgb(31, 94, 59)",
+    "items": 3
+  },
+  "afterClearOk": {
+    "target": "history-heading",
+    "name": "Histórico",
+    "outline": "1px auto rgb(16, 16, 16)",
+    "items": 0
+  }
+}

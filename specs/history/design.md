@@ -71,3 +71,22 @@ Components: Field, Result and Announcement from the design system; new **Button*
 ## Evidence
 
 <!-- Filled by /ui-evidence: the files named above, plus axe.json for the AC-12 states and keyboard.json for the Tab order and focus targets after save, delete, clear and reopen. No real screen reader is run; say so. -->
+
+Captured on integration/history at commit 83d122d with `specs/history/evidence/capture.mjs` (Playwright + axe against `vite preview`, São Paulo time zone, fixed clock 08/12/26 21:40). No real screen reader was run: the announcements are proven by the e2e tests and the `aria-live` markup, not by listening.
+
+| Row | File | Result |
+|---|---|---|
+| Save hidden / Histórico empty | `evidence/historico-empty-360.png` | ok: no save button, "Nenhum racha salvo ainda.", no clear button |
+| Save ready | `evidence/historico-ready-360.png` | ok: full-width primary button after the shares |
+| Save saved | `evidence/historico-saved-360.png` | ok: muted `aria-disabled` button keeps focus, "Salvo no histórico." under it, item on top |
+| Save failed | `evidence/historico-failed-360.png` | ok: message in `color-danger`, button enabled, list empty |
+| Histórico with items | `evidence/historico-items-360.png` | ok: newest first, mono text wraps, "Apagar" right-aligned, "Limpar histórico" below |
+| After delete | `evidence/historico-deleted-360.png` | ok: "Racha apagado.", focus on the next "Apagar" |
+| After reopen | `evidence/historico-reopened-360.png` | ok: fields 50,00 / 10 / 2, result shown, focus in conta |
+| 50 items at 320 px | `evidence/historico-50-320.png` | ok: no horizontal scroll, text wraps |
+| Buttons focus | `evidence/historico-focus-360.png` | ok: 2 px `color-primary` outline on "Apagar" |
+| Clear confirm | `evidence/keyboard.json` | ok: Cancel keeps 3 items and focus on "Limpar histórico"; OK empties the list and focuses the heading. Native dialog: no screenshot possible |
+| axe, 9 states | `evidence/axe.json` | ok: 0 violations, no horizontal scroll in any state |
+| Tab order | `evidence/keyboard.json` | ok: save → item → Apagar (×3) → Limpar, every one with the 2 px outline |
+
+Notes, not mismatches: the heading, focused by code after a clear or last delete, shows the browser's default focus ring (it is not a control, so the 2 px rule does not cover it). The item button looks like plain text, as the History item row in the design system asks; nothing on screen says it reopens, only its accessible name does.
