@@ -14,4 +14,21 @@ export default tseslint.config(
   },
   js.configs.recommended,
   tseslint.configs.recommended,
+  {
+    // Expected values come from the spec, never from the code (CODING_STANDARDS.md, Tests).
+    files: ["e2e/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["**/src/**"],
+              message: "e2e expected values come from the spec, not src/.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 );
