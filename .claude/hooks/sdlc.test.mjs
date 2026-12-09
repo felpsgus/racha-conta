@@ -128,6 +128,8 @@ test('done spec with an untested AC fails lint and blocks release on the board',
     'specs/postmortems/2026-01-01-login.md': '---\ntitle: l\nspec: login\nstatus: final\n---\n',
     'src/login.test.ts': '// login/AC-1',
     'node_modules/x/index.js': '// login/AC-2 (ignored: dependency code)',
+    'docs/adr/0001-stack.md': "it('login/AC-2: example') (ignored: markdown is never a test)",
+    'README.md': 'login/AC-2',
   });
   assert.deepEqual(lintAll(root), ['specs/login/spec.md: no test cites "login/AC-2"']);
   assert.match(board(root), /no test cites login\/AC-2.* -> add the missing AC tests/);

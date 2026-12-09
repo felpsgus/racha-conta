@@ -6,7 +6,7 @@ blocked_by: none
 acs: AC-1
 ---
 
-<!-- Lives at specs/<slug>/issues/NN-<slug>.md, numbered from 01 in dependency order. One vertical slice, sized for one fresh context window. -->
+<!-- Lives at specs/<slug>/issues/NN-<slug>.md, numbered from 01 in dependency order. One vertical slice, sized for one fresh context window and under ~300 changed lines (CODING_STANDARDS.md). Slice UI work by group of states (e.g. empty + filled, then errors), each with its own e2e tests, not "the whole screen". -->
 
 ## What to build
 
