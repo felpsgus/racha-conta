@@ -1,7 +1,7 @@
 ---
 title: Screen: delete, clear, reopen, and the accessibility pass
 spec: history
-status: in-progress
+status: done
 blocked_by: 03
 acs: AC-8, AC-9, AC-10, AC-12
 ---
@@ -21,3 +21,4 @@ Second UI slice on top of ticket 03: the item button (reopen, hidden suffix "Abr
 ## Comments
 
 - 2026-12-09 implementer (feature/history-04): each `<li>` now holds a `.history-item` button (item text plus visually hidden "Abrir no cálculo"; reopens via `toFieldText`, clears errors and status, renders, one `announce`, re-enables save, focuses conta) and an "Apagar" secondary button (`aria-label` from `deleteName`). `#clear` (secondary) below the list, hidden when empty, uses `window.confirm`. Delete and clear go through the existing `write()` (re-read, apply, `save`, render only on `true`). Delete focus is by position in the re-rendered list: Apagar at the same index, else index-1, else the heading. Secondary Button and History item added to `docs/design/system.md`. Tests in `e2e/history.spec.ts`: history/AC-8, AC-6 (delete failure), AC-9, AC-10 x2, AC-12 x5. Ticket 03's exact-text assertions now target `.history-item` (same strings plus the hidden suffix), because the `<li>` also contains "Apagar". Results: `npm run check` ok; `npm test` 124/124; `npm run e2e` 30/30; sdlc tests 9/9; lint ok. Diff about 374 lines (about 280 of them tests), over the ~300 target. Spec gaps (chosen): delete focus uses position in the list as re-read from storage (another tab's entries can shift it); the clear confirm is shown before storage is touched, and a failed clear shows the failure status with focus on "Limpar histórico"; delete and clear leave the save button as it was.
+- 2026-12-09 main session: reran check, test (124), e2e (30), sdlc tests (9) and lint, all green; fast-forwarded integration/history to 4542d9f. Diff ~374 lines (≈280 tests) accepted. Done.
