@@ -1,5 +1,7 @@
-import { announcement, copy, formatBRL, shareLines } from "./copy";
+import { announcement, copy, formatBRL, historyCopy, shareLines } from "./copy";
+import { add, itemText, validEntries, type Entry } from "./history";
 import { parseBill, parsePeople, parseTipPercent, split } from "./split";
+import { APP_KEY, load, save } from "./storage";
 
 const fields = {
   bill: parseBill,
@@ -40,14 +42,22 @@ function parse(name: Field): { value?: number; error: string } {
   return { error: parsed === "empty" ? "" : copy.errors[name][parsed] };
 }
 
+/** The three field values, or undefined while any is empty or invalid. */
+function current(): Omit<Entry, "id" | "savedAt"> | undefined {
+  const [bill, tipPercent, people] = names.map((n) => parse(n).value);
+  if (bill === undefined || tipPercent === undefined || people === undefined)
+    return undefined;
+  return { bill, tipPercent, people };
+}
+
 /** Renders the result area and returns the AC-8 sentence for it. */
 function renderAndGetAnnouncement(): string {
-  const [bill, tipPercent, people] = names.map((n) => parse(n).value);
-  if (bill === undefined || tipPercent === undefined || people === undefined) {
+  const values = current();
+  if (!values) {
     result.textContent = copy.hint;
     return copy.hint;
   }
-  const s = split(bill, tipPercent, people);
+  const s = split(values.bill, values.tipPercent, values.people);
   const list = document.createElement("dl");
   list.append(
     row(copy.rows.tip, formatBRL(s.tip)),
@@ -81,7 +91,65 @@ for (const name of names) {
     // AC-7: any input hides the error; the next blur shows the current one.
     showError(name, "");
     announce(renderAndGetAnnouncement());
+    resetSave();
   });
   field.addEventListener("blur", () => showError(name, parse(name).error));
 }
+
+const saveButton = document.getElementById("save")!;
+const status = document.getElementById("status")!;
+const list = document.getElementById("history-list")!;
+const empty = document.getElementById("history-empty")!;
+saveButton.textContent = historyCopy.save;
+document.getElementById("history-heading")!.textContent = historyCopy.heading;
+empty.textContent = historyCopy.empty;
+
+function showStatus(text: string, failed = false): void {
+  status.textContent = text;
+  status.classList.toggle("failed", failed);
+}
+
+/** history/AC-1: shown only while valid; any change re-enables it. */
+function resetSave(): void {
+  saveButton.hidden = !current();
+  saveButton.removeAttribute("aria-disabled");
+  showStatus("");
+}
+
+function renderHistory(entries: Entry[]): void {
+  list.replaceChildren(
+    ...entries.map((e) => {
+      const li = document.createElement("li");
+      li.textContent = itemText(e);
+      return li;
+    }),
+  );
+  empty.hidden = entries.length > 0;
+}
+
+/** history/AC-6: re-read storage, apply, write; the screen changes only if the write held. */
+function write(change: (entries: Entry[]) => Entry[]): Entry[] | undefined {
+  const next = change(validEntries(load<unknown>(APP_KEY, [])));
+  if (!save(APP_KEY, next)) {
+    showStatus(historyCopy.failed, true);
+    return undefined;
+  }
+  renderHistory(next);
+  return next;
+}
+
+saveButton.addEventListener("click", () => {
+  const values = current();
+  if (saveButton.getAttribute("aria-disabled") === "true" || !values) return;
+  const entry = {
+    id: crypto.randomUUID(),
+    savedAt: new Date().toISOString(),
+    ...values,
+  };
+  if (!write((entries) => add(entries, entry))) return;
+  saveButton.setAttribute("aria-disabled", "true");
+  showStatus(historyCopy.saved);
+});
+
 renderAndGetAnnouncement();
+renderHistory(validEntries(load<unknown>(APP_KEY, [])));

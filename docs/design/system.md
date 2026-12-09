@@ -62,6 +62,8 @@ No component library (ADR 0001): native HTML elements styled with plain CSS.
 | Field | `<label>` + `<input>` + hint/error `<p>` | default, focus, invalid | `aria-invalid` and `aria-describedby` on error; money uses `inputmode="decimal"` |
 | Result | `<div>` holding a `<dl>` (rows `dt`/`dd`, share rows `.share`) | empty (hint), filled | not a live region (split/AC-8) |
 | Announcement | visually hidden `<p class="visually-hidden" aria-live="polite" aria-atomic="true">` | empty, sentence | fed 500 ms after the last input; reuse for any summary that changes while typing |
+| Button | `<button type="button" class="button">` | primary (`color-primary` background, white text), `aria-disabled` (`color-border` background, `color-text`, keeps focus), focus | full width, at least 44 px tall, 2 px focus outline, no hover change; secondary variant arrives with history ticket 04 |
+| Status | visible `<p class="status" aria-live="polite">` after the save button, outside `#result` | empty, message, failed (`.failed`, `color-danger`; the text carries the meaning) | one region for save, delete, clear and failures; not `role="status"` because split/AC-8 forbids that role on the page |
 
 ## Voice and copy
 
@@ -81,3 +83,4 @@ No component library (ADR 0001): native HTML elements styled with plain CSS.
 
 - 2026-12-08: created (bar-tab look chosen by the human; written without `frontend-design`, not available in the session).
 - 2026-12-08: Result is not a live region; added the visually hidden Announcement pattern (split spec AC-8).
+- 2026-12-09: added Button (primary, `aria-disabled`) and Status (history spec).
