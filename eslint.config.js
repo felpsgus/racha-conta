@@ -1,3 +1,4 @@
+import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
@@ -11,5 +12,6 @@ export default tseslint.config(
       "**/*.md",
     ],
   },
+  js.configs.recommended,
   tseslint.configs.recommended,
 );
