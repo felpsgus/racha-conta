@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { announcement, formatBRL, sharesText } from "./copy";
 
 // Intl writes U+00A0 between "R$" and the amount; compare with plain spaces.
-const plain = (text: string) => text.replace(/ /g, " ");
+const plain = (text: string) => text.replace(/\u00a0/g, " ");
 
 describe("copy", () => {
   it("split/AC-6: amounts use pt-BR currency format", () => {
