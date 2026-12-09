@@ -1,0 +1,130 @@
+/* Tokens from docs/design/system.md */
+:root {
+  --color-bg: #faf6ee;
+  --color-text: #1c1b18;
+  --color-muted: #5c574d;
+  --color-primary: #1f5e3b;
+  --color-danger: #a4262c;
+  --color-border: #8a8273;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font:
+    400 1rem/1.5 system-ui,
+    sans-serif;
+}
+
+main {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 8px 0 24px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  color: var(--color-muted);
+  margin-bottom: 4px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: 400 1.25rem/1.4 var(--mono);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.error {
+  margin: 4px 0 0;
+  color: var(--color-danger);
+}
+
+.error:empty {
+  display: none;
+}
+
+.tear {
+  border: 0;
+  border-top: 1px dashed var(--color-border);
+  margin: 24px 0 16px;
+}
+
+.result {
+  color: var(--color-muted);
+}
+
+.result dl {
+  margin: 0;
+}
+
+.result dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 12px;
+  color: var(--color-text);
+}
+
+.result dd {
+  margin: 0 0 0 auto;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.result .share {
+  margin-top: 12px;
+}
+
+.result .share dd {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
