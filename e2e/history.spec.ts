@@ -1,8 +1,21 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { historyCopy } from "../src/copy";
 
 test.use({ timezoneId: "America/Sao_Paulo" });
+
+// Expected strings from the Copy table in specs/history/design.md, never from the code.
+const T = {
+  save: "Salvar no histórico",
+  saved: "Salvo no histórico.",
+  deleted: "Racha apagado.",
+  cleared: "Histórico apagado.",
+  failed: "Não foi possível salvar neste navegador.",
+  heading: "Histórico",
+  empty: "Nenhum racha salvo ainda.",
+  openSuffix: "Abrir no cálculo",
+  clear: "Limpar histórico",
+  confirmClear: "Apagar todo o histórico?",
+};
 
 // 08/12/26, 21:40 in São Paulo (AC-2 example time).
 const NOW = new Date("2026-12-09T00:40:00Z");
@@ -10,15 +23,13 @@ const ITEM_110 =
   "08/12/26, 21:40 · R$ 110,00 · 3 pessoas · 2 × R$ 36,67, 1 × R$ 36,66";
 const ITEM_55 = "08/12/26, 21:40 · R$ 55,00 · 1 pessoa · 1 × R$ 55,00";
 
-const saveButton = (page: Page) =>
-  page.getByRole("button", { name: historyCopy.save });
+const saveButton = (page: Page) => page.getByRole("button", { name: T.save });
 // Visible polite live region; not role="status" because split/AC-8 forbids any status role on the page.
 const status = (page: Page) => page.locator("#status[aria-live=polite]");
 const items = (page: Page) => page.locator("#history-list > li");
 // Each item's text is its reopen button (AC-10), named with the hidden suffix; the li also holds "Apagar".
 const itemTexts = (page: Page) => items(page).locator(".history-item");
-const named = (...texts: string[]) =>
-  texts.map((t) => `${t} ${historyCopy.openSuffix}`);
+const named = (...texts: string[]) => texts.map((t) => `${t} ${T.openSuffix}`);
 
 async function open(page: Page) {
   await page.clock.setFixedTime(NOW);
@@ -44,14 +55,30 @@ test("history/AC-1: save button shows when valid, saves on top, then stays aria-
   await expect(saveButton(page)).toBeVisible();
   await saveButton(page).press("Enter");
   await expect(itemTexts(page)).toHaveText(named(ITEM_110));
-  await expect(status(page)).toHaveText(historyCopy.saved);
+  await expect(status(page)).toHaveText(T.saved);
   await expect(saveButton(page)).toHaveAttribute("aria-disabled", "true");
   await expect(saveButton(page)).toBeFocused();
+  // Save button and status come after #result in document order, never inside it.
+  expect(
+    await page.evaluate(() => {
+      const result = document.getElementById("result")!;
+      return ["save", "status"].map((id) => {
+        const el = document.getElementById(id)!;
+        const after =
+          result.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING;
+        return !result.contains(el) && after !== 0;
+      });
+    }),
+  ).toEqual([true, true]);
+  const storedAfterSave = await storedIds(page);
+  expect(storedAfterSave).toHaveLength(1);
 
   await saveButton(page).press("Enter");
   // aria-disabled fails Playwright's enabled check; force sends the click anyway.
   await saveButton(page).click({ force: true });
   await expect(items(page)).toHaveCount(1);
+  await expect(status(page)).toHaveText(T.saved);
+  expect(await storedIds(page)).toEqual(storedAfterSave);
 
   await page.getByLabel("Pessoas").fill("1");
   await page.getByLabel("Valor da conta").fill("50");
@@ -84,9 +111,9 @@ test("history/AC-6: setItem throwing shows the failure, list unchanged, button e
   await open(page);
   await fillAll(page, "100,00", "10", "3");
   await saveButton(page).press("Enter");
-  await expect(status(page)).toHaveText(historyCopy.failed);
+  await expect(status(page)).toHaveText(T.failed);
   await expect(items(page)).toHaveCount(0);
-  await expect(page.getByText(historyCopy.empty)).toBeVisible();
+  await expect(page.getByText(T.empty)).toBeVisible();
   await expect(saveButton(page)).not.toHaveAttribute("aria-disabled", "true");
   await expect(saveButton(page)).toBeFocused();
 });
@@ -122,7 +149,7 @@ test("history/AC-6: unreadable storage on open gives an empty history", async ({
     };
   });
   await open(page);
-  await expect(page.getByText(historyCopy.empty)).toBeVisible();
+  await expect(page.getByText(T.empty)).toBeVisible();
   await expect(items(page)).toHaveCount(0);
 });
 
@@ -131,12 +158,10 @@ test("history/AC-11: empty history shows the empty state and no clear button", a
 }) => {
   await open(page);
   await expect(
-    page.getByRole("heading", { level: 2, name: historyCopy.heading }),
+    page.getByRole("heading", { level: 2, name: T.heading }),
   ).toBeVisible();
-  await expect(page.getByText(historyCopy.empty)).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: historyCopy.clear }),
-  ).toHaveCount(0);
+  await expect(page.getByText(T.empty)).toBeVisible();
+  await expect(page.getByRole("button", { name: T.clear })).toHaveCount(0);
 });
 
 const SAVED_AT = NOW.toISOString();
@@ -186,7 +211,7 @@ const deleteButton = (page: Page, total: string) =>
     exact: true,
   });
 const heading = (page: Page) =>
-  page.getByRole("heading", { level: 2, name: historyCopy.heading });
+  page.getByRole("heading", { level: 2, name: T.heading });
 
 test("history/AC-8: Apagar removes that entry, says so, focus goes below, above, then heading", async ({
   page,
@@ -197,7 +222,7 @@ test("history/AC-8: Apagar removes that entry, says so, focus goes below, above,
 
   await deleteButton(page, "R$ 55,00").press("Enter");
   await expect(items(page)).toHaveCount(2);
-  await expect(status(page)).toHaveText(historyCopy.deleted);
+  await expect(status(page)).toHaveText(T.deleted);
   await expect(deleteButton(page, "R$ 22,00")).toBeFocused();
   expect(await storedIds(page)).toEqual(["a", "c"]);
 
@@ -208,7 +233,7 @@ test("history/AC-8: Apagar removes that entry, says so, focus goes below, above,
   await deleteButton(page, "R$ 110,00").press("Enter");
   await expect(heading(page)).toBeFocused();
   await expect(items(page)).toHaveCount(0);
-  await expect(page.getByText(historyCopy.empty)).toBeVisible();
+  await expect(page.getByText(T.empty)).toBeVisible();
   expect(await storedIds(page)).toEqual([]);
 });
 
@@ -223,7 +248,7 @@ test("history/AC-6: a delete that cannot be written keeps the item, button enabl
   });
   await open(page);
   await deleteButton(page, "R$ 110,00").press("Enter");
-  await expect(status(page)).toHaveText(historyCopy.failed);
+  await expect(status(page)).toHaveText(T.failed);
   await expect(items(page)).toHaveCount(1);
   await expect(deleteButton(page, "R$ 110,00")).toBeFocused();
 });
@@ -233,7 +258,7 @@ test("history/AC-9: Limpar histórico asks; Cancel keeps all, OK empties list an
 }) => {
   await seed(page, [A, B]);
   await open(page);
-  const clear = page.getByRole("button", { name: historyCopy.clear });
+  const clear = page.getByRole("button", { name: T.clear });
   const messages: string[] = [];
 
   page.once("dialog", (d) => {
@@ -251,14 +276,11 @@ test("history/AC-9: Limpar histórico asks; Cancel keeps all, OK empties list an
   });
   await clear.click();
   await expect(items(page)).toHaveCount(0);
-  await expect(status(page)).toHaveText(historyCopy.cleared);
+  await expect(status(page)).toHaveText(T.cleared);
   await expect(heading(page)).toBeFocused();
   await expect(clear).toHaveCount(0);
   expect(await storedIds(page)).toEqual([]);
-  expect(messages).toEqual([
-    historyCopy.confirmClear,
-    historyCopy.confirmClear,
-  ]);
+  expect(messages).toEqual([T.confirmClear, T.confirmClear]);
 });
 
 test("history/AC-10: reopening fills the fields, clears errors and status, shows and announces once, enables save, focus in conta", async ({
@@ -273,7 +295,7 @@ test("history/AC-10: reopening fills the fields, clears errors and status, shows
   await bill.blur();
   await expect(page.locator("#bill-error")).not.toHaveText("");
   await deleteButton(page, "R$ 55,00").press("Enter");
-  await expect(status(page)).toHaveText(historyCopy.deleted);
+  await expect(status(page)).toHaveText(T.deleted);
   await page.clock.runFor(1000);
   await page.evaluate(() => {
     const w = window as unknown as { mutations: number };
@@ -285,7 +307,7 @@ test("history/AC-10: reopening fills the fields, clears errors and status, shows
   });
 
   await page
-    .getByRole("button", { name: `${ITEM_110} ${historyCopy.openSuffix}` })
+    .getByRole("button", { name: `${ITEM_110} ${T.openSuffix}` })
     .press("Enter");
   await expect(bill).toHaveValue("100,00");
   await expect(page.getByLabel("Gorjeta (%)")).toHaveValue("10");
@@ -340,7 +362,7 @@ const axeStates: Record<string, (page: Page) => Promise<void>> = {
     await open(page);
     await fillAll(page, "100,00", "10", "3");
     await saveButton(page).press("Enter");
-    await expect(status(page)).toHaveText(historyCopy.saved);
+    await expect(status(page)).toHaveText(T.saved);
   },
 };
 for (const [state, setup] of Object.entries(axeStates)) {
@@ -405,4 +427,76 @@ test("history/AC-12: no horizontal scroll at 320 px with 50 items", async ({
       document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("history/AC-8: focus follows the re-read list when another page changed storage", async ({
+  page,
+  context,
+}) => {
+  await seed(page, [A, B, C]);
+  await open(page);
+  await expect(itemTexts(page)).toHaveText(named(ITEM_110, ITEM_55, ITEM_22));
+
+  // Another page adds an entry on top after this page rendered.
+  const other = await context.newPage();
+  await open(other);
+  await other.evaluate(
+    ([key, json]) => localStorage.setItem(key, json),
+    [KEY, JSON.stringify([{ ...C, id: "x" }, A, B, C])],
+  );
+
+  await deleteButton(page, "R$ 55,00").press("Enter");
+  await expect(status(page)).toHaveText(T.deleted);
+  expect(await storedIds(page)).toEqual(["x", "a", "c"]);
+  // Below B in the re-read list is C, the third item now; A is above it.
+  await expect(page.locator("#history-list .delete").nth(2)).toBeFocused();
+});
+
+test("history/AC-6: a clear that cannot be written keeps list and storage, focus on Limpar histórico", async ({
+  page,
+}) => {
+  await seed(page, [A, B]);
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("quota", "QuotaExceededError");
+    };
+  });
+  await open(page);
+  page.once("dialog", (d) => void d.accept());
+  const clear = page.getByRole("button", { name: T.clear });
+  await clear.press("Enter");
+  await expect(status(page)).toHaveText(T.failed);
+  await expect(items(page)).toHaveCount(2);
+  expect(await storedIds(page)).toEqual(["a", "b"]);
+  await expect(clear).toBeFocused();
+});
+
+test("history/AC-6: delete and clear re-read storage, keeping or removing another page's entry", async ({
+  page,
+  context,
+}) => {
+  await seed(page, [A, B]);
+  await open(page);
+  await expect(items(page)).toHaveCount(2);
+
+  const other = await context.newPage();
+  await open(other);
+  await other.evaluate(
+    ([key, json]) => localStorage.setItem(key, json),
+    [KEY, JSON.stringify([C, A, B])],
+  );
+  await deleteButton(page, "R$ 55,00").press("Enter");
+  await expect(status(page)).toHaveText(T.deleted);
+  expect(await storedIds(page)).toEqual(["c", "a"]);
+  await expect(itemTexts(page)).toHaveText(named(ITEM_22, ITEM_110));
+
+  await other.evaluate(
+    ([key, json]) => localStorage.setItem(key, json),
+    [KEY, JSON.stringify([B, C, A])],
+  );
+  page.once("dialog", (d) => void d.accept());
+  await page.getByRole("button", { name: T.clear }).press("Enter");
+  await expect(status(page)).toHaveText(T.cleared);
+  await expect(items(page)).toHaveCount(0);
+  expect(await storedIds(page)).toEqual([]);
 });

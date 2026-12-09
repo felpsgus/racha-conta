@@ -48,7 +48,7 @@ describe("toFieldText", () => {
     },
   );
 
-  it("history/AC-10: the exported ranges are the ones the parsers enforce", () => {
+  it("history/AC-5: the exported ranges are the AC-5 split ranges", () => {
     expect([BILL_MIN, BILL_MAX]).toEqual([1, 9999999]);
     expect([TIP_MIN, TIP_MAX]).toEqual([0, 10000]);
     expect([PEOPLE_MIN, PEOPLE_MAX]).toEqual([1, 100]);

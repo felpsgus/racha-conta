@@ -99,6 +99,6 @@ export function historyItemText(
 }
 
 /** Accessible name of an item's delete button (history/AC-8). */
-export function deleteName(date: string, total: number): string {
+export function deleteLabel(date: string, total: number): string {
   return `Apagar racha de ${date}, ${formatBRL(total)}`;
 }

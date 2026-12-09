@@ -149,8 +149,13 @@ function renderHistory(entries: Entry[]): void {
       del.textContent = historyCopy.delete;
       del.setAttribute("aria-label", deleteName(e));
       del.addEventListener("click", () => {
-        const i = [...list.children].indexOf(del.parentElement!);
-        if (!write((entries) => remove(entries, e.id))) return;
+        // history/AC-8: the position in the re-read list, not the one on screen.
+        let i = -1;
+        const removed = write((entries) => {
+          i = entries.findIndex((x) => x.id === e.id);
+          return remove(entries, e.id);
+        });
+        if (!removed) return;
         showStatus(historyCopy.deleted);
         // history/AC-8: the Apagar below, else above, else the heading.
         const dels = list.querySelectorAll<HTMLElement>(".delete");
@@ -177,15 +182,18 @@ function reopen(e: Entry): void {
   input("bill").focus();
 }
 
+/** The stored history, untrusted until validated (history/AC-5). */
+const stored = () => validEntries(load<unknown>(APP_KEY, []));
+
 /** history/AC-6: re-read storage, apply, write; the screen changes only if the write held. */
-function write(change: (entries: Entry[]) => Entry[]): Entry[] | undefined {
-  const next = change(validEntries(load<unknown>(APP_KEY, [])));
+function write(change: (entries: Entry[]) => Entry[]): boolean {
+  const next = change(stored());
   if (!save(APP_KEY, next)) {
     showStatus(historyCopy.failed, true);
-    return undefined;
+    return false;
   }
   renderHistory(next);
-  return next;
+  return true;
 }
 
 saveButton.addEventListener("click", () => {
@@ -209,4 +217,4 @@ clearButton.addEventListener("click", () => {
 });
 
 renderAndGetAnnouncement();
-renderHistory(validEntries(load<unknown>(APP_KEY, [])));
+renderHistory(stored());

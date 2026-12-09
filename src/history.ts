@@ -1,8 +1,4 @@
-import {
-  deleteName as deleteNameText,
-  formatDate,
-  historyItemText,
-} from "./copy";
+import { deleteLabel, formatDate, historyItemText } from "./copy";
 import {
   BILL_MAX,
   BILL_MIN,
@@ -33,7 +29,7 @@ export function itemText(entry: Entry, timeZone?: string): string {
 
 /** Accessible name of the item's "Apagar" button (AC-8). */
 export function deleteName(entry: Entry, timeZone?: string): string {
-  return deleteNameText(
+  return deleteLabel(
     formatDate(entry.savedAt, timeZone),
     split(entry.bill, entry.tipPercent, entry.people).total,
   );
