@@ -1,6 +1,6 @@
 ---
 title: Histórico de rachas
-status: done
+status: released
 created: 2026-12-09
 updated: 2026-12-09
 ---
@@ -84,3 +84,4 @@ An **entrada** (history entry) stores only: `id` (random UUID, the identity), `s
 - 2026-12-09: implementation clarification (ticket 03): the status is `<p id="status" aria-live="polite">` instead of `role="status"`, because split/AC-8 asserts no `role="status"` on the page. Same announcement behaviour; split tests unchanged.
 - 2026-12-09: done. Four tickets merged; /code-review (standards + spec) findings fixed in 83d122d; /ui-evidence recorded in design.md (e787b59); /security-review no findings; /ponytail-review one 8-line note, not acted on. Tests: npm test 124, npm run e2e 33, all green.
 - 2026-12-09: postmortem: behaviour decided in implementation, now part of this spec: any typing clears the status (failure included); a failed save keeps the list as shown; delete focus is by position in the re-read list; clear confirms before reading storage and a failed clear keeps focus on "Limpar histórico"; delete and clear leave the save button as it was; deleting an entry another tab already removed still says "Racha apagado." (untested).
+- 2026-12-09: released (PR #3 merged by the human, 67a776c).

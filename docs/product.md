@@ -25,10 +25,10 @@ backlog current as /triage and /to-spec move items. Short on purpose: details li
 
 | # | Item | Why now | Source | Spec |
 |---|---|---|---|---|
-| 1 | Histórico local (localStorage) dos rachas calculados | pedido explícito | conversation | specs/history/spec.md |
 
 ## Changelog
 
 - 2026-12-08: created; vision and backlog from first conversation.
 - 2026-12-08: walking skeleton released (PR #1).
 - 2026-12-09: calcular o racha released (PR #2).
+- 2026-12-09: histórico released (PR #3).
