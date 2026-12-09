@@ -1,7 +1,7 @@
 ---
 title: Storage module (load/save) that never throws
 spec: skeleton
-status: ready-for-agent
+status: in-progress
 blocked_by: 01
 acs: AC-2, AC-3
 ---

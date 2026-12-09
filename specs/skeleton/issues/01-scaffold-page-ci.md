@@ -1,7 +1,7 @@
 ---
 title: Scaffold the app, page, e2e with axe, and CI product checks
 spec: skeleton
-status: in-progress
+status: done
 blocked_by: none
 acs: AC-1, AC-4, AC-5
 ---
@@ -19,3 +19,4 @@ acs: AC-1, AC-4, AC-5
 ## Comments
 
 - 2026-12-08 implementer (feature/skeleton-01): scaffolded with `npm create vite` (vanilla-ts), demo removed; page is static `index.html` (no script yet). AC-1 and AC-5 in `e2e/page.spec.ts`; AC-4 locally: check, test, build, e2e (3 passed), sdlc tests (9 passed) and lint ok. Deviations for review: typescript pinned `~6.0` (vite's template ships 7.0, which typescript-eslint 8 does not support, peer `<6.1.0`); ESLint uses `typescript-eslint` recommended only (`@eslint/js` is not in the allowed list); Vitest `passWithNoTests: true` so `npm test` passes before ticket 02 adds tests; Playwright config avoids `process.env` (no `@types/node` allowed), so `reuseExistingServer` is always true.
+- 2026-12-08 (main session): merged in 8644b87; checks rerun locally on Windows, all green. CI on Ubuntu/Windows not run yet.
