@@ -57,3 +57,48 @@ export function sharesText(groups: Group[]): string[] {
 export function announcement({ tip, total, groups }: Split): string {
   return `Gorjeta ${formatBRL(tip)}, total ${formatBRL(total)}. ${sharesText(groups).join(", ")}.`;
 }
+
+// Every history string (specs/history/design.md, Copy table).
+export const historyCopy = {
+  save: "Salvar no histórico",
+  saved: "Salvo no histórico.",
+  deleted: "Racha apagado.",
+  cleared: "Histórico apagado.",
+  failed: "Não foi possível salvar neste navegador.",
+  heading: "Histórico",
+  empty: "Nenhum racha salvo ainda.",
+  openSuffix: "Abrir no cálculo",
+  delete: "Apagar",
+  clear: "Limpar histórico",
+  confirmClear: "Apagar todo o histórico?",
+} as const;
+
+/** "08/12/26, 21:40" in pt-BR; device time zone unless one is given (tests). */
+export function formatDate(iso: string, timeZone?: string): string {
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone,
+  }).format(new Date(iso));
+}
+
+/** History item text (history/AC-2). */
+export function historyItemText(
+  date: string,
+  { total, groups }: Split,
+  people: number,
+): string {
+  const shares = groups
+    .map(({ count, share }) => `${count} × ${formatBRL(share)}`)
+    .join(", ");
+  const who = people === 1 ? "1 pessoa" : `${people} pessoas`;
+  return `${date} · ${formatBRL(total)} · ${who} · ${shares}`;
+}
+
+/** Accessible name of an item's delete button (history/AC-8). */
+export function deleteName(date: string, total: number): string {
+  return `Apagar racha de ${date}, ${formatBRL(total)}`;
+}
