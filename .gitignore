@@ -4,3 +4,9 @@
 # Personal Claude Code settings and agent worktrees
 .claude/settings.local.json
 .claude/worktrees/
+
+# Node / Vite / Playwright
+node_modules/
+dist/
+test-results/
+playwright-report/

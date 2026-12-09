@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Template tooling tests
         run: node --test .claude/hooks/sdlc.test.mjs
@@ -23,8 +23,10 @@ jobs:
       - name: Specs (statuses, ACs, AC test traceability for done/released specs)
         run: node .claude/hooks/sdlc.mjs lint
 
-      # Product checks: /setup-stack replaces this step with install, build, type check, lint and tests
-      # (the commands in the "## Project" section of CLAUDE.md). Keep deploys out of CI checks.
-      - name: Product checks
-        shell: bash
-        run: echo "No product checks yet. Add them when the stack is chosen."
+      # Product checks (commands from "## Project" in CLAUDE.md). Keep deploys out of CI checks. skeleton/AC-4
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e

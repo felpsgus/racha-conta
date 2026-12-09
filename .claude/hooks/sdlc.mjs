@@ -66,6 +66,8 @@ export const DENY = [
   { re: /\bgit(\.exe)?\b[^;&|\n]*\bpush\b[^;&|\n]*(\s--force(-with-lease)?\b|\s-f\b)/, why: 'force push rewrites shared history' },
   { re: /\bgit(\.exe)?\b[^;&|\n]*\bpush\b[^;&|\n]*[\s:/](main|master)\b/, why: 'pushing to main is the human\'s call (open a PR with /pr)' },
   { re: /\bgh(\.exe)?\s+pr\s+merge\b/, why: 'merging is the human\'s call' },
+  { re: /\bgh(\.exe)?\s+workflow\s+run\b[^;&|\n]*\bdeploy\b|\bgh-pages\b[^;&|\n]*\s-d\b/, why: 'deploying to GitHub Pages is the human\'s call' },
+  { re: /\bnpm\s+publish\b/, why: 'publishing a package is the human\'s call' },
 ];
 
 // Why a shell command is blocked, or null. `branch` is the current git branch, for a bare `git push` on main.

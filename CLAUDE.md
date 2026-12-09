@@ -53,10 +53,10 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/doma
 <!-- Filled by /setup-stack. While "Stack:" is empty, the board says "stack not chosen". -->
 
 - Product vision and backlog: `docs/product.md`
-- Stack:
-- Test: `<command>`
-- Single test file: `<command>`
-- Type check / lint: `<command>`
-- Run the app: `<command>` (used by `/ui-evidence` and `/prototype`)
+- Stack: static web app, Vite + TypeScript (no framework), `localStorage`, GitHub Pages (`docs/adr/0001-stack.md`)
+- Test: `npm test` (Vitest); end-to-end + axe: `npm run e2e` (Playwright, needs `npm run build`)
+- Single test file: `npx vitest run <file>`
+- Type check / lint: `npm run check` (tsc, ESLint, Prettier check)
+- Run the app: `npm run dev` (used by `/ui-evidence` and `/prototype`)
 - Design system: `docs/design/system.md`
 - Template checks (also in CI): `node --test .claude/hooks/sdlc.test.mjs` and `node .claude/hooks/sdlc.mjs lint`. Add the product checks to `.github/workflows/ci.yml` too.
