@@ -1,6 +1,19 @@
 import { announcement, copy, formatBRL, historyCopy, shareLines } from "./copy";
-import { add, itemText, validEntries, type Entry } from "./history";
-import { parseBill, parsePeople, parseTipPercent, split } from "./split";
+import {
+  add,
+  deleteName,
+  itemText,
+  remove,
+  validEntries,
+  type Entry,
+} from "./history";
+import {
+  parseBill,
+  parsePeople,
+  parseTipPercent,
+  split,
+  toFieldText,
+} from "./split";
 import { APP_KEY, load, save } from "./storage";
 
 const fields = {
@@ -100,9 +113,12 @@ const saveButton = document.getElementById("save")!;
 const status = document.getElementById("status")!;
 const list = document.getElementById("history-list")!;
 const empty = document.getElementById("history-empty")!;
+const heading = document.getElementById("history-heading")!;
+const clearButton = document.getElementById("clear")!;
 saveButton.textContent = historyCopy.save;
-document.getElementById("history-heading")!.textContent = historyCopy.heading;
+heading.textContent = historyCopy.heading;
 empty.textContent = historyCopy.empty;
+clearButton.textContent = historyCopy.clear;
 
 function showStatus(text: string, failed = false): void {
   status.textContent = text;
@@ -119,12 +135,46 @@ function resetSave(): void {
 function renderHistory(entries: Entry[]): void {
   list.replaceChildren(
     ...entries.map((e) => {
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "history-item";
+      const suffix = document.createElement("span");
+      suffix.className = "visually-hidden";
+      suffix.textContent = historyCopy.openSuffix;
+      open.append(itemText(e), " ", suffix);
+      open.addEventListener("click", () => reopen(e));
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "button secondary delete";
+      del.textContent = historyCopy.delete;
+      del.setAttribute("aria-label", deleteName(e));
+      del.addEventListener("click", () => {
+        const i = [...list.children].indexOf(del.parentElement!);
+        if (!write((entries) => remove(entries, e.id))) return;
+        showStatus(historyCopy.deleted);
+        // history/AC-8: the Apagar below, else above, else the heading.
+        const dels = list.querySelectorAll<HTMLElement>(".delete");
+        (dels[i] ?? dels[i - 1] ?? heading).focus();
+      });
       const li = document.createElement("li");
-      li.textContent = itemText(e);
+      li.append(open, del);
       return li;
     }),
   );
   empty.hidden = entries.length > 0;
+  clearButton.hidden = entries.length === 0;
+}
+
+/** history/AC-10: the entry's values back in the fields, as if typed at once. */
+function reopen(e: Entry): void {
+  const text = toFieldText(e);
+  for (const name of names) {
+    input(name).value = text[name];
+    showError(name, "");
+  }
+  announce(renderAndGetAnnouncement());
+  resetSave();
+  input("bill").focus();
 }
 
 /** history/AC-6: re-read storage, apply, write; the screen changes only if the write held. */
@@ -149,6 +199,13 @@ saveButton.addEventListener("click", () => {
   if (!write((entries) => add(entries, entry))) return;
   saveButton.setAttribute("aria-disabled", "true");
   showStatus(historyCopy.saved);
+});
+
+clearButton.addEventListener("click", () => {
+  if (!window.confirm(historyCopy.confirmClear)) return;
+  if (!write(() => [])) return;
+  showStatus(historyCopy.cleared);
+  heading.focus();
 });
 
 renderAndGetAnnouncement();

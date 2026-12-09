@@ -150,7 +150,14 @@ input[aria-invalid="true"] {
   cursor: default;
 }
 
-.button:focus-visible {
+.button.secondary {
+  width: auto;
+  color: var(--color-primary);
+  background: var(--color-bg);
+}
+
+.button:focus-visible,
+.history-item:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -182,9 +189,26 @@ input[aria-invalid="true"] {
 }
 
 .history-list li {
+  display: flex;
+  flex-direction: column;
   padding: 12px 0;
   border-bottom: 1px dashed var(--color-border);
-  font-family: var(--mono);
+}
+
+.history-item {
+  min-height: 44px;
+  padding: 8px 0;
+  font: 400 1rem/1.5 var(--mono);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
+  text-align: left;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.history-list .delete {
+  align-self: flex-end;
+  margin-top: 8px;
 }
