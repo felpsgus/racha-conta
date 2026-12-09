@@ -72,3 +72,4 @@ The thinnest Racha Conta that runs: a Vite + TypeScript page titled "Racha Conta
 - 2026-12-08: /review-spec (product, architect): storage key and fallback defined, storage failures covered (new AC-3), axe at two widths, title in AC-1, lint/test scopes, `base: './'`, out-of-scope list; storage stays a module (page does not use it yet).
 - 2026-12-08: approved by the human after /review-spec.
 - 2026-12-08: in-progress (/implement-spec started).
+- 2026-12-08: human accepted the behaviour when no localStorage exists (load → fallback, save → false), pinned by tests under AC-2/AC-3; formalise in the history spec.
