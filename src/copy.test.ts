@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { announcement, formatBRL, sharesText } from "./copy";
+import { announcement, formatBRL, shareLines, sharesText } from "./copy";
 
 // Intl writes U+00A0 between "R$" and the amount; compare with plain spaces.
 const plain = (text: string) => text.replace(/\u00a0/g, " ");
@@ -38,6 +38,20 @@ describe("copy", () => {
     },
   ])("split/AC-6: share lines, $name", ({ groups, lines }) => {
     expect(sharesText(groups).map(plain)).toEqual(lines);
+  });
+
+  it("split/AC-6: share lines as label and amount pairs (R$ 110,00 / 3)", () => {
+    const pairs = shareLines([
+      { count: 2, share: 3667 },
+      { count: 1, share: 3666 },
+    ]).map(({ label, amount }) => ({ label, amount: plain(amount) }));
+    expect(pairs).toEqual([
+      { label: "2 pessoas pagam", amount: "R$ 36,67" },
+      { label: "1 pessoa paga", amount: "R$ 36,66" },
+    ]);
+    expect(shareLines([{ count: 4, share: 2500 }])[0].label).toBe(
+      "Cada um paga",
+    );
   });
 
   it("split/AC-8: announcement sentence for R$ 100,00 at 10% for 3 people", () => {

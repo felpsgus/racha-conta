@@ -1,4 +1,4 @@
-import { announcement, copy, formatBRL, sharesText } from "./copy";
+import { announcement, copy, formatBRL, shareLines } from "./copy";
 import { parseBill, parsePeople, parseTipPercent, split } from "./split";
 
 const fields = {
@@ -33,16 +33,17 @@ function announce(text: string): void {
   announceTimer = setTimeout(() => (announcer.textContent = text), 500);
 }
 
-/** Returns the AC-8 sentence for the current state. */
-function render(): string {
-  const [bill, tipPercent, people] = names.map((n) =>
-    fields[n](input(n).value),
-  );
-  if (
-    typeof bill !== "number" ||
-    typeof tipPercent !== "number" ||
-    typeof people !== "number"
-  ) {
+/** The field's number, or its AC-7 message ("" when valid or empty). */
+function parse(name: Field): { value?: number; error: string } {
+  const parsed = fields[name](input(name).value);
+  if (typeof parsed === "number") return { value: parsed, error: "" };
+  return { error: parsed === "empty" ? "" : copy.errors[name][parsed] };
+}
+
+/** Renders the result area and returns the AC-8 sentence for it. */
+function renderAndGetAnnouncement(): string {
+  const [bill, tipPercent, people] = names.map((n) => parse(n).value);
+  if (bill === undefined || tipPercent === undefined || people === undefined) {
     result.textContent = copy.hint;
     return copy.hint;
   }
@@ -51,11 +52,9 @@ function render(): string {
   list.append(
     row(copy.rows.tip, formatBRL(s.tip)),
     row(copy.rows.total, formatBRL(s.total)),
-    ...sharesText(s.groups).map((line, i) => {
-      // sharesText lines end with the amount; split it off for the share style.
-      const amount = formatBRL(s.groups[i].share);
-      return row(line.slice(0, -amount.length).trim(), amount, "share");
-    }),
+    ...shareLines(s.groups).map(({ label, amount }) =>
+      row(label, amount, "share"),
+    ),
   );
   result.replaceChildren(list);
   return announcement(s);
@@ -79,19 +78,10 @@ for (const name of names) {
     copy.labels[name];
   const field = input(name);
   field.addEventListener("input", () => {
-    // AC-7: never show an error while typing; clear it once valid or empty.
-    const parsed = fields[name](field.value);
-    if (typeof parsed === "number" || parsed === "empty") showError(name, "");
-    announce(render());
+    // AC-7: any input hides the error; the next blur shows the current one.
+    showError(name, "");
+    announce(renderAndGetAnnouncement());
   });
-  field.addEventListener("blur", () => {
-    const parsed = fields[name](field.value);
-    showError(
-      name,
-      parsed === "format" || parsed === "range"
-        ? copy.errors[name][parsed]
-        : "",
-    );
-  });
+  field.addEventListener("blur", () => showError(name, parse(name).error));
 }
-render();
+renderAndGetAnnouncement();

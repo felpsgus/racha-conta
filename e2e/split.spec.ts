@@ -32,6 +32,15 @@ test("split/AC-5: hint on open and with a field empty or invalid; result updates
   await expect(result(page)).toHaveText(HINT);
   await people(page).pressSequentially("x");
   await expect(result(page)).toHaveText(HINT);
+
+  // Synchronous: the result is updated in the same task as the input event.
+  const sameTask = await page.evaluate(() => {
+    const field = document.getElementById("people") as HTMLInputElement;
+    field.value = "4";
+    field.dispatchEvent(new Event("input"));
+    return document.getElementById("result")!.textContent;
+  });
+  expect(sameTask).toContain("Cada um paga");
 });
 
 async function fillAll(page: Page, b: string, t: string, p: string) {
@@ -74,7 +83,7 @@ async function expectNoError(page: Page, id: string) {
   await expect(page.locator(`#${id}-error`)).toBeHidden();
 }
 
-test("split/AC-7: errors only after blur, format vs range, gone on first valid input, empty never errors", async ({
+test("split/AC-7: errors only after blur, format vs range, hidden on any input until the next blur, empty never errors", async ({
   page,
 }) => {
   await page.goto("/");
@@ -114,6 +123,7 @@ test("split/AC-7: errors only after blur, format vs range, gone on first valid i
   await tip(page).blur();
   await expectError(page, "tipPercent", FORMAT_DECIMAL);
   await tip(page).fill("100,01");
+  await expectNoError(page, "tipPercent");
   await tip(page).blur();
   await expectError(page, "tipPercent", "Informe uma gorjeta entre 0% e 100%.");
   await tip(page).fill("");
@@ -123,7 +133,17 @@ test("split/AC-7: errors only after blur, format vs range, gone on first valid i
   await people(page).fill("3,5");
   await people(page).blur();
   await expectError(page, "people", "Use só números inteiros.");
-  await people(page).fill("101");
+  // Any input hides the error, even if the value is still invalid.
+  await people(page).press("End");
+  await people(page).pressSequentially("1");
+  await expect(people(page)).toHaveValue("3,51");
+  await expectNoError(page, "people");
+  await people(page).blur();
+  await expectError(page, "people", "Use só números inteiros.");
+  await people(page).press("ControlOrMeta+a");
+  await people(page).pressSequentially("101");
+  await expectNoError(page, "people");
+  // The next blur shows the current message.
   await people(page).blur();
   await expectError(page, "people", "Informe de 1 a 100 pessoas.");
   await people(page).fill("3");

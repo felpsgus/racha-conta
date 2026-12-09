@@ -2,7 +2,6 @@ import type { Group, Split } from "./split";
 
 // Every interface string (specs/split/design.md, Copy table).
 export const copy = {
-  title: "Racha Conta",
   labels: {
     bill: "Valor da conta",
     tipPercent: "Gorjeta (%)",
@@ -36,16 +35,22 @@ export function formatBRL(cents: number): string {
   return brl.format(cents / 100);
 }
 
+/** One label and amount per group, in group order (AC-6). */
+export function shareLines(
+  groups: Group[],
+): { label: string; amount: string }[] {
+  if (groups.length === 1 && groups[0].count > 1) {
+    return [{ label: "Cada um paga", amount: formatBRL(groups[0].share) }];
+  }
+  return groups.map(({ count, share }) => ({
+    label: count === 1 ? "1 pessoa paga" : `${count} pessoas pagam`,
+    amount: formatBRL(share),
+  }));
+}
+
 /** One line per group, in group order (AC-6). */
 export function sharesText(groups: Group[]): string[] {
-  if (groups.length === 1 && groups[0].count > 1) {
-    return [`Cada um paga ${formatBRL(groups[0].share)}`];
-  }
-  return groups.map(({ count, share }) =>
-    count === 1
-      ? `1 pessoa paga ${formatBRL(share)}`
-      : `${count} pessoas pagam ${formatBRL(share)}`,
-  );
+  return shareLines(groups).map(({ label, amount }) => `${label} ${amount}`);
 }
 
 /** The hidden live-region sentence (AC-8). */
