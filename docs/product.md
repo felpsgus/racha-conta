@@ -25,10 +25,10 @@ backlog current as /triage and /to-spec move items. Short on purpose: details li
 
 | # | Item | Why now | Source | Spec |
 |---|---|---|---|---|
-| 1 | Walking skeleton (web estática) | base para tudo | conversation | none yet |
-| 2 | Calcular racha: conta + gorjeta % (padrão 10%) + pessoas; centavos distribuídos para a soma fechar | núcleo do produto | conversation | none yet |
-| 3 | Histórico local (localStorage) dos rachas calculados | pedido explícito | conversation | none yet |
+| 1 | Calcular racha: conta + gorjeta % (padrão 10%) + pessoas; centavos distribuídos para a soma fechar | núcleo do produto | conversation | specs/split/spec.md |
+| 2 | Histórico local (localStorage) dos rachas calculados | pedido explícito | conversation | none yet |
 
 ## Changelog
 
 - 2026-12-08: created; vision and backlog from first conversation.
+- 2026-12-08: walking skeleton released (PR #1).

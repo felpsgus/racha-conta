@@ -1,0 +1,50 @@
+{
+  "empty-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "partial-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "even-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "even-1280": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "uneven-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "one-person-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "typing-invalid-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "error-format-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "error-range-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "focus-360": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "long-320": {
+    "violations": [],
+    "horizontalScroll": false
+  },
+  "long-99-320": {
+    "violations": [],
+    "horizontalScroll": false
+  }
+}
