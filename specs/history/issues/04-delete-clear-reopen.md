@@ -1,7 +1,7 @@
 ---
 title: Screen: delete, clear, reopen, and the accessibility pass
 spec: history
-status: ready-for-agent
+status: in-progress
 blocked_by: 03
 acs: AC-8, AC-9, AC-10, AC-12
 ---

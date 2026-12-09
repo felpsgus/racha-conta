@@ -57,7 +57,7 @@ An **entrada** (history entry) stores only: `id` (random UUID, the identity), `s
 - **History module** (pure): `validEntries(unknown) → Entry[]` (AC-5, AC-3 cap, ranges from the split constants), `add(entries, entry)` (top, cap 50), `remove(entries, id)`, item text and delete name built with the split and copy modules.
 - **Storage module**: `save` returns `false` per AC-7; the rest unchanged. The key `racha-conta:v1` now holds the history array; no migration (nothing was stored before).
 - **Copy module**: every new string (Copy table in `specs/history/design.md`) and a date formatter taking an optional `timeZone` for tests.
-- **Screen module**: the save button and one visible status (`role="status"`, present and empty from load) sit after `#result`, never inside it; `#result` and `#announcement` keep the split behaviour. Every write follows AC-6 and updates the list only after `save` returns `true`. Clear uses `window.confirm`. Ids from `crypto.randomUUID()`.
+- **Screen module**: the save button and one visible status (`<p id="status" aria-live="polite">`, present and empty from load; not `role="status"`, which split/AC-8 forbids on the page) sit after `#result`, never inside it; `#result` and `#announcement` keep the split behaviour. Every write follows AC-6 and updates the list only after `save` returns `true`. Clear uses `window.confirm`. Ids from `crypto.randomUUID()`.
 
 ## Testing Decisions
 
@@ -81,3 +81,4 @@ An **entrada** (history entry) stores only: `id` (random UUID, the identity), `s
 - 2026-12-09: /review-spec (product, architect, design). Human decided: date with 2-digit year; saving again after reopen allowed; delete and clear announced in the status; every write re-reads storage first (two tabs). Applied: `id` as identity, write-failure rule for delete and clear, save button and status outside `#result`, `toFieldText` next to the parsers, shared range constants, load cap at 50, invalid JSON, array order as truth, time zone fixed in tests, accessible delete name with total.
 - 2026-12-09: approved by the human after /review-spec.
 - 2026-12-09: in-progress (/implement-spec started).
+- 2026-12-09: implementation clarification (ticket 03): the status is `<p id="status" aria-live="polite">` instead of `role="status"`, because split/AC-8 asserts no `role="status"` on the page. Same announcement behaviour; split tests unchanged.

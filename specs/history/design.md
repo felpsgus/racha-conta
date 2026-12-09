@@ -46,7 +46,7 @@ All strings live in the copy module; this table mirrors it.
 │ 2 pessoas pagam   R$ 36,67 │
 │ 1 pessoa paga     R$ 36,66 │
 │ [ Salvar no histórico    ] │  primary, full width (after #result)
-│ Salvo no histórico.        │  status (role=status)
+│ Salvo no histórico.        │  status (aria-live=polite)
 │                            │
 │ Histórico                  │  h2
 │ ┌────────────────────────┐ │
@@ -60,7 +60,7 @@ All strings live in the copy module; this table mirrors it.
 │ [ Limpar histórico ]       │  secondary
 ```
 
-Components: Field, Result and Announcement from the design system; new **Button** (primary: `color-primary` background, white text, 7.71:1; secondary: `color-primary` outline and text on `color-bg`, 7.16:1; `aria-disabled`: `color-border` background with `color-text`, no hover change; all ≥ 44 px tall, 2 px focus outline) and **Status** (visible `<p role="status">`) added to the inventory with this spec.
+Components: Field, Result and Announcement from the design system; new **Button** (primary: `color-primary` background, white text, 7.71:1; secondary: `color-primary` outline and text on `color-bg`, 7.16:1; `aria-disabled`: `color-border` background with `color-text`, no hover change; all ≥ 44 px tall, 2 px focus outline) and **Status** (visible `<p aria-live="polite">`; no `role="status"`, see split/AC-8) added to the inventory with this spec.
 
 ## Interaction and accessibility
 
