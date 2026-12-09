@@ -1,7 +1,7 @@
 ---
 title: Storage module (load/save) that never throws
 spec: skeleton
-status: in-progress
+status: done
 blocked_by: 01
 acs: AC-2, AC-3
 ---
@@ -17,3 +17,4 @@ A storage module in `src/` with `load(key, fallback, storage?)` and `save(key, v
 
 ## Comments
 - 2026-12-08 implementer (feature/skeleton-02): `src/storage.ts` exports `APP_KEY` (`racha-conta:v1`), `load`, `save`; `storage` is optional and `localStorage` is read inside the try, so nothing throws at import or call time in node. Tests in `src/storage.test.ts` (9): AC-2 key, stored value, missing key, invalid JSON, throwing `getItem`; AC-3 JSON written + true, throwing `setItem` -> false and nothing stored. Removed `passWithNoTests`. Spec gap: no AC covers "no storage exists at all"; chosen load -> fallback, save -> false (same as a throwing storage), pinned by two tests. `save` of a non-serialisable value (BigInt, cycle) also returns false; `save(key, undefined)` is untested and not specified.
+- 2026-12-08 (main session): merged in 2b1667c; checks rerun locally on Windows, all green.
