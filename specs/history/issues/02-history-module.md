@@ -1,7 +1,7 @@
 ---
 title: Pure history module (validate, add, remove, item text)
 spec: history
-status: ready-for-agent
+status: in-progress
 blocked_by: 01
 acs: AC-2, AC-3, AC-5, AC-8
 ---
