@@ -1,6 +1,6 @@
 ---
 title: Walking skeleton
-status: in-progress
+status: done
 created: 2026-12-08
 updated: 2026-12-08
 ---
@@ -73,3 +73,4 @@ The thinnest Racha Conta that runs: a Vite + TypeScript page titled "Racha Conta
 - 2026-12-08: approved by the human after /review-spec.
 - 2026-12-08: in-progress (/implement-spec started).
 - 2026-12-08: human accepted the behaviour when no localStorage exists (load → fallback, save → false), pinned by tests under AC-2/AC-3; formalise in the history spec.
+- 2026-12-08: done. Tickets 01-02 merged, code review fixes merged (917b5ad), all checks green locally on Windows; the CI run on Ubuntu/Windows (AC-4) is proven at /pr.
