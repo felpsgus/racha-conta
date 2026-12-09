@@ -25,7 +25,7 @@ backlog current as /triage and /to-spec move items. Short on purpose: details li
 
 | # | Item | Why now | Source | Spec |
 |---|---|---|---|---|
-| 1 | Histórico local (localStorage) dos rachas calculados | pedido explícito | conversation | none yet |
+| 1 | Histórico local (localStorage) dos rachas calculados | pedido explícito | conversation | specs/history/spec.md |
 
 ## Changelog
 
