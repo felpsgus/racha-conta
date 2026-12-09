@@ -19,3 +19,5 @@ The pure core every screen uses, per the spec's Implementation Decisions: the sp
 - [ ] AC-6: Vitest test citing `split/AC-6`: the four share-line examples, U+00A0 normalised; plus the AC-8 sentence for 110,00/3 at 10%.
 
 ## Comments
+
+- 2026-12-08 (implementer, `feature/split-01`): `src/split.ts` (`parseBill`, `parseTipPercent`, `parsePeople` → number or `"empty"`/`"format"`/`"range"`; `split(bill, tipPercent, people)` → `{tip, total, groups}`; tip percent in hundredths of a percent) and `src/copy.ts` (`copy` strings incl. `copy.errors[field][format|range]`, `formatBRL`, `sharesText(groups)` → lines, `announcement(split)` → AC-8 sentence). Tests: `src/split.test.ts` (AC-1..AC-4), `src/copy.test.ts` (AC-6, AC-8 sentence). npm test 70/70, check/build/e2e (3/3)/sdlc tests (9/9)/lint green. Note: the AC-8 sentence needs tip and total, so it is `announcement(split)` built on `sharesText(groups)`, not `sharesText` alone. Gorjeta default `10` is left to ticket 03 (e2e).
