@@ -86,6 +86,9 @@ test('guard blocks the human-only actions and lets the rest through', () => {
     'git push -f',
     'git push --force-with-lease origin x',
     'gh pr merge 12 --squash',
+    'gh workflow run deploy.yml',
+    'npx gh-pages -d dist',
+    'npm publish',
     'echo "git push origin main"', // accepted false positive
   ]) assert.ok(blocked(cmd, 'feature/x'), `should block: ${cmd}`);
 
@@ -96,6 +99,8 @@ test('guard blocks the human-only actions and lets the rest through', () => {
     'git merge --no-ff feature/01-form',
     'gh pr create --draft',
     'git log --oneline main..HEAD',
+    'gh workflow run ci.yml',
+    'npm run build',
   ]) assert.equal(blocked(cmd, 'feature/x'), null, `should allow: ${cmd}`);
 
   assert.ok(blocked('git push', 'main'));

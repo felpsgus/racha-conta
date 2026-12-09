@@ -50,6 +50,8 @@ Contrast: text and interactive elements meet WCAG 2.2 AA (4.5:1 for text, 3:1 fo
 
 <!-- Inventory of what exists. A spec reuses these before proposing new ones. Add a row when a new component lands. -->
 
+No component library (ADR 0001): native HTML elements (`<form>`, `<input type="number">`, `<output>`, `<ol>`) styled with plain CSS.
+
 | Component | Where it lives | Variants and states | Notes |
 |---|---|---|---|
 | | | | |
