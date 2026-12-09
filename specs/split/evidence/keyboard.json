@@ -1,0 +1,25 @@
+{
+  "tabOrder": [
+    {
+      "id": "bill",
+      "outline": "2px solid rgb(31, 94, 59)"
+    },
+    {
+      "id": "tipPercent",
+      "outline": "2px solid rgb(31, 94, 59)"
+    },
+    {
+      "id": "people",
+      "outline": "2px solid rgb(31, 94, 59)"
+    },
+    {
+      "id": "BODY",
+      "outline": "3px none rgb(28, 27, 24)"
+    }
+  ],
+  "afterEnter": {
+    "url": "http://localhost:4174/",
+    "bill": "100",
+    "focus": "bill"
+  }
+}

@@ -68,4 +68,20 @@ Components: Field and Result from the design system.
 
 ## Evidence
 
-<!-- Filled by /ui-evidence: the screenshot paths above, with viewport width, and what was checked by hand. -->
+Captured 2026-12-08 at `5d22205` (app code as of `1573f55`) with `evidence/capture.mjs` (Playwright, Chromium, built site via `vite preview`). Each image was looked at by the main session. axe (WCAG 2.2 AA tags) and horizontal-scroll results per capture in `evidence/axe.json`: zero violations and no horizontal scroll in all 12.
+
+| State | File | Result |
+|---|---|---|
+| empty | `evidence/racha-empty-360.png` | ok: gorjeta 10, hint naming the three fields |
+| partial | `evidence/racha-partial-360.png` | ok: conta 100 only, hint, no errors |
+| filled, even | `evidence/racha-even-360.png`, `evidence/racha-even-1280.png` | ok: 100 + 10% / 4 → "Cada um paga R$ 27,50"; at 1280 the column is centred at 28rem. Note: the Copy column above shows R$ 25,00, the AC-6 example for a total of R$ 100,00, not this input |
+| filled, uneven | `evidence/racha-uneven-360.png` | ok: "2 pessoas pagam R$ 36,67" then "1 pessoa paga R$ 36,66", both in the share style |
+| one person | `evidence/racha-one-person-360.png` | ok: "1 pessoa paga R$ 110,00" |
+| typing an invalid value | `evidence/racha-typing-invalid-360.png` | ok: "abc" in conta while focused, no error, hint |
+| field error | `evidence/racha-error-format-360.png`, `evidence/racha-error-range-360.png` | ok: format message under conta after Tab; range message "Informe de 1 a 100 pessoas." under pessoas; red border and text |
+| focus | `evidence/racha-focus-360.png` | ok: 2 px `#1F5E3B` outline on the focused input |
+| long amount | `evidence/racha-long-320.png`, `evidence/racha-long-99-320.png` | ok: "1 pessoa paga R$ 199.999,98"; with 99 pessoas "18 pessoas pagam R$ 2.020,21" / "81 pessoas pagam R$ 2.020,20"; at 320 px the share amount wraps under its label, as in the sketch |
+
+Keyboard (`evidence/keyboard.json`): Tab order conta → gorjeta → pessoas → body, each input with a visible `2px solid rgb(31, 94, 59)` outline; Enter in conta keeps the URL, the value and focus.
+
+Not proven by screenshots: what a screen reader actually says. The live-region contents and timing are covered by the `split/AC-7` and `split/AC-8` e2e tests; no real screen reader was run.
