@@ -60,7 +60,8 @@ No component library (ADR 0001): native HTML elements styled with plain CSS.
 | Component | Where it lives | Variants and states | Notes |
 |---|---|---|---|
 | Field | `<label>` + `<input>` + hint/error `<p>` | default, focus, invalid | `aria-invalid` and `aria-describedby` on error; money uses `inputmode="decimal"` |
-| Result | `<output>` with a summary list | empty (hint), filled | `aria-live="polite"` |
+| Result | `<div>` holding a `<dl>` (rows `dt`/`dd`, share rows `.share`) | empty (hint), filled | not a live region (split/AC-8) |
+| Announcement | visually hidden `<p class="visually-hidden" aria-live="polite" aria-atomic="true">` | empty, sentence | fed 500 ms after the last input; reuse for any summary that changes while typing |
 
 ## Voice and copy
 
@@ -79,3 +80,4 @@ No component library (ADR 0001): native HTML elements styled with plain CSS.
 ## Changelog
 
 - 2026-12-08: created (bar-tab look chosen by the human; written without `frontend-design`, not available in the session).
+- 2026-12-08: Result is not a live region; added the visually hidden Announcement pattern (split spec AC-8).

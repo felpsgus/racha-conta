@@ -1,7 +1,7 @@
 ---
 title: Racha screen (fields, live result, errors, announcement, bar-tab style)
 spec: split
-status: in-progress
+status: done
 blocked_by: 01, 02
 acs: AC-4, AC-5, AC-6, AC-7, AC-8, AC-9, AC-10, AC-11
 ---
@@ -24,3 +24,4 @@ The thin screen module and CSS over the split and copy modules from ticket 01: t
 ## Comments
 
 - 2026-12-08 (implementer, `feature/split-03`): `index.html` (three fields, tear line, `#result`, hidden `#announcement`; no `<form>`), `src/main.ts` (labels/hint/rows from `copy`, `textContent` only, `input` → synchronous render + 500 ms debounce, `blur` → error), `src/style.css` (system.md tokens). Tests `e2e/split.spec.ts`, one per AC (`split/AC-4`..`split/AC-11`; AC-10 for 1 and 99 pessoas, AC-11 for empty/filled/error). check, test 70/70, build, e2e 14/14 (incl. skeleton/AC-1, skeleton/AC-5), sdlc tests 9/9, lint ok. The vitest 'config' error did not occur. Spec gaps: (1) while an error is shown and the user types another invalid value, the old message stays until the next blur (AC-7 forbids new errors while typing); (2) the hidden region starts empty on open (announces only after an input); (3) system.md lists Result as `<output aria-live="polite">`, which contradicts AC-8: built as a plain `<div>` without live semantics, system.md inventory should be updated. `<title>`/`<h1>` stay literal in `index.html` (skeleton), duplicating `copy.title`.
+- 2026-12-08 (main session): merged in aecd189; checks rerun green (70 unit, 14 e2e).
