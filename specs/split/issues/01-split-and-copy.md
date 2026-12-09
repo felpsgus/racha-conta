@@ -1,7 +1,7 @@
 ---
 title: Pure split and copy modules (parse, math, share text)
 spec: split
-status: ready-for-agent
+status: in-progress
 blocked_by: none
 acs: AC-1, AC-2, AC-3, AC-4, AC-6
 ---

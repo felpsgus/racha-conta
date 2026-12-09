@@ -1,7 +1,7 @@
 ---
 title: ESLint recommended rules and Playwright CI flags
 spec: split
-status: ready-for-agent
+status: in-progress
 blocked_by: none
 acs: none (postmortem action, spec Implementation Decisions)
 ---
