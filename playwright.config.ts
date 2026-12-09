@@ -1,4 +1,3 @@
-/// <reference types="node" />
 import { defineConfig, devices } from "@playwright/test";
 
 // Runs against the built site; `npm run build` must run first (CI orders it).
